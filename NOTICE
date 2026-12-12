@@ -1,0 +1,39 @@
+Disk images in this repository
+==============================
+
+The disk images below are not covered by the MIT License in LICENSE.
+They are included, unmodified, for preservation and personal,
+non-commercial use with the Xhomer emulator. All rights remain with
+their respective owners. If you are a rights holder and want an image
+removed, please open an issue and it will be taken down.
+
+Source for all three: the official Xhomer site,
+https://xhomer.isani.org/xhomer/xhomer.html
+(md5 values below match the values published there, verified 2026-12-12.)
+
+pos32.rd.gz
+  P/OS 3.2 hard-disk image, 3,789,644 bytes compressed,
+  expands to 67,108,864 bytes.
+  md5 a611327714417d9b629cd20e540ce974
+  P/OS is a Digital Equipment Corporation product.
+  No redistribution license has been confirmed.
+
+venix2.rd.gz
+  Venix 2.0 hard-disk image, 1,749,690 bytes compressed,
+  expands to 33,554,432 bytes.
+  md5 22d5c154c11cc762f03d609ddbce4d0b
+  Venix is a VenturCom product.
+  No redistribution license has been confirmed.
+
+rt11v53.rd.tgz
+  RT-11 V5.3 hard-disk image (rt11v53.rd, 33,554,432 bytes),
+  plus README.txt and pdp11_license.txt.
+  md5 ce604ff437514808f820f93d33639167
+  Covered by the Mentec hobbyist license in pdp11_license.txt:
+  personal, non-commercial use and copying in conjunction with
+  an emulator.
+
+Xhomer itself is not in this repository. The setup script clones
+https://github.com/akirayan/Xhomer (a fork of CeRiAl/Xhomer),
+which carries its own LICENSE (SIMH-derived files) and COPYING
+(GPLv2, original files).
