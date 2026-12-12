@@ -18,15 +18,16 @@
 
 ```sh
 sudo apt update
-sudo apt install -y git build-essential libx11-dev
+sudo apt install -y git build-essential libsdl2-dev libncurses-dev libx11-dev
 sh setup-xhomer-pi.sh
 ~/xhomer-pro/run-pos.sh
 ```
 
-Xhomer は X11 ドライバのみでビルドします（SDL 1.2 と curses は無効化）。
-そのため表示には X が必要です。Pi のデスクトップ画面で実行するか、
-別のマシンから `ssh -X` でログインして実行してください。
-コンソールだけの環境（ディスプレイなし）ではこの構成では表示できません。
+setup スクリプトは、インストールされているライブラリに応じて
+SDL2（X 不要。macOS では brew install sdl2、XQuartz 不要）、
+curses（テキスト端末、通常の ssh で可）、X11 の各ドライバを
+ビルドします。run スクリプトの既定は SDL2 → X11 → curses の順で、
+引数で切り替えられます: ./run-pos.sh curses
 
 - P/OS 3.2: `~/xhomer-pro/run-pos.sh`、ログイン画面で Return か DO
 - Venix 2.0: `~/xhomer-pro/run-venix.sh`、login: root または demo、パスワードなし

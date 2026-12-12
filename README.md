@@ -24,15 +24,16 @@ Japanese version: [README_ja.md](README_ja.md)
 
 ```sh
 sudo apt update
-sudo apt install -y git build-essential libx11-dev
+sudo apt install -y git build-essential libsdl2-dev libncurses-dev libx11-dev
 sh setup-xhomer-pi.sh
 ~/xhomer-pro/run-pos.sh
 ```
 
-Xhomer is built with the X11 driver only (SDL 1.2 and curses disabled),
-so it needs an X display: run it on the Pi desktop, or log in with
-`ssh -X` from another machine. A console-only (headless) setup cannot
-display it in this configuration.
+The setup script builds every driver whose libraries are installed:
+SDL2 (no X needed; on macOS `brew install sdl2`, no XQuartz),
+curses (text terminal, works over plain ssh), and X11.
+The run scripts default to SDL2, then X11, then curses, and take an
+optional driver argument: `./run-pos.sh curses`.
 
 - P/OS 3.2: `~/xhomer-pro/run-pos.sh` — press Return or DO at the login screen
 - Venix 2.0: `~/xhomer-pro/run-venix.sh` — login `root` or `demo`, no password
