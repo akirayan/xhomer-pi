@@ -29,6 +29,12 @@ curses（テキスト端末、通常の ssh で可）、X11 の各ドライバ�
 ビルドします。run スクリプトの既定は SDL2 → X11 → curses の順で、
 引数で切り替えられます: ./run-pos.sh curses
 
+注意: curses ドライバは、ビットマップ画面を字形照合でテキストに
+戻して表示します。テキスト画面（P/OS、RT-11、Venix）は ssh でも
+読めますが、Venix の demo アカウントのようなビットマップ
+グラフィックスは表現できず、密度ブロック表示になります。
+グラフィックスには SDL2 か X11 を使ってください。
+
 - P/OS 3.2: `~/xhomer-pro/run-pos.sh`、ログイン画面で Return か DO
 - Venix 2.0: `~/xhomer-pro/run-venix.sh`、login: root または demo、パスワードなし
   （Y2K バグ回避のため force_year = 99 を設定済み）

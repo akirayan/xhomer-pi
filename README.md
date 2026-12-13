@@ -35,6 +35,12 @@ curses (text terminal, works over plain ssh), and X11.
 The run scripts default to SDL2, then X11, then curses, and take an
 optional driver argument: `./run-pos.sh curses`.
 
+Note: the curses driver decodes the bitmap screen back into text by
+matching glyph shapes.  Text screens (P/OS, RT-11, Venix) read fine,
+including over ssh, but bitmap graphics - such as the Venix `demo`
+account - cannot be represented; they show as density blocks.
+Use SDL2 or X11 for graphics.
+
 - P/OS 3.2: `~/xhomer-pro/run-pos.sh` — press Return or DO at the login screen
 - Venix 2.0: `~/xhomer-pro/run-venix.sh` — login `root` or `demo`, no password
   (`force_year = 99` is set to work around its Y2K bug)
