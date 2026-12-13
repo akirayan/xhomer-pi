@@ -73,11 +73,13 @@ fi
 for spec in "run-pos.sh pos32.rd" "run-venix.sh venix2.rd" "run-rt11.sh rt11v53.rd"; do
     set -- $spec
     extra=""
+    drv=$DRIVER
     if [ "$1" = "run-venix.sh" ]; then extra="force_year = 99\\n"; fi
+    if [ "$1" = "run-pos.sh" ]; then drv=$POS_DRIVER; fi
     cat > "$DEST/$1" <<EOF
 #!/bin/sh
 cd "\$(dirname "\$0")/disks"
-printf 'gfx_driver = %s\\nrd0 = $2\\n$extra' "\${1:-$DRIVER}" > xhomer.cfg
+printf 'gfx_driver = %s\\nrd0 = $2\\n$extra' "\${1:-$drv}" > xhomer.cfg
 exec ../xhomer
 EOF
     chmod +x "$DEST/$1"
