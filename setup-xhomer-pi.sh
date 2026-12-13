@@ -36,11 +36,12 @@ if [ "$USE_SDL" = N ] && [ "$USE_CURSES" = N ] && [ "$USE_X" = N ]; then
 fi
 echo "Drivers: SDL2=$USE_SDL curses=$USE_CURSES X11=$USE_X"
 
-# Default driver for the run scripts: SDL2 first (no X needed),
-# then X11, then curses. Override per run: ./run-pos.sh curses
-if [ "$USE_SDL" = Y ]; then DRIVER=sdl
-elif [ "$USE_X" = Y ]; then DRIVER=x11
-else DRIVER=curses; fi
+# Default driver for the run scripts: curses first (works locally
+# and over plain ssh alike), then SDL2, then X11.
+# Override per run: ./run-pos.sh sdl
+if [ "$USE_CURSES" = Y ]; then DRIVER=curses
+elif [ "$USE_SDL" = Y ]; then DRIVER=sdl
+else DRIVER=x11; fi
 
 if [ ! -d "$DEST/src/.git" ]; then
     # Yan's fork of CeRiAl/Xhomer: modern-GCC fixes, zero warnings,

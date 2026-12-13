@@ -26,8 +26,8 @@ sh setup-xhomer-pi.sh
 setup スクリプトは、インストールされているライブラリに応じて
 SDL2（X 不要。macOS では brew install sdl2、XQuartz 不要）、
 curses（テキスト端末、通常の ssh で可）、X11 の各ドライバを
-ビルドします。run スクリプトの既定は SDL2 → X11 → curses の順で、
-引数で切り替えられます: ./run-pos.sh curses
+ビルドします。run スクリプトの既定は curses（ssh でも可）→ SDL2 →
+X11 の順で、引数で切り替えられます: ./run-pos.sh sdl
 
 注意: curses ドライバは、ビットマップ画面を字形照合でテキストに
 戻して表示します。テキスト画面（P/OS、RT-11、Venix）は ssh でも

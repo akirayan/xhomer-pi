@@ -32,8 +32,9 @@ sh setup-xhomer-pi.sh
 The setup script builds every driver whose libraries are installed:
 SDL2 (no X needed; on macOS `brew install sdl2`, no XQuartz),
 curses (text terminal, works over plain ssh), and X11.
-The run scripts default to SDL2, then X11, then curses, and take an
-optional driver argument: `./run-pos.sh curses`.
+The run scripts default to curses (works over ssh too), then SDL2,
+then X11, and take an
+optional driver argument: `./run-pos.sh sdl`.
 
 Note: the curses driver decodes the bitmap screen back into text by
 matching glyph shapes.  Text screens (P/OS, RT-11, Venix) read fine,
