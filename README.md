@@ -33,7 +33,8 @@ The setup script builds every driver whose libraries are installed:
 SDL2 (no X needed; on macOS `brew install sdl2`, no XQuartz),
 curses (text terminal, works over plain ssh), and X11.
 The run scripts default to curses (works over ssh too), then SDL2,
-then X11, and take an
+then X11; run-pos.sh defaults to SDL2 when available, since P/OS
+is a graphics/menu system.  They take an
 optional driver argument: `./run-pos.sh sdl`.
 
 Note: the curses driver decodes the bitmap screen back into text by

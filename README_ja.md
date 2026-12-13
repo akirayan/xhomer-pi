@@ -27,7 +27,8 @@ setup スクリプトは、インストールされているライブラリに�
 SDL2（X 不要。macOS では brew install sdl2、XQuartz 不要）、
 curses（テキスト端末、通常の ssh で可）、X11 の各ドライバを
 ビルドします。run スクリプトの既定は curses（ssh でも可）→ SDL2 →
-X11 の順で、引数で切り替えられます: ./run-pos.sh sdl
+X11 の順です。ただし P/OS はグラフィックス／メニュー系なので、
+run-pos.sh の既定は SDL2（ある場合）です。引数で切り替えられます: ./run-pos.sh curses
 
 注意: curses ドライバは、ビットマップ画面を字形照合でテキストに
 戻して表示します。テキスト画面（P/OS、RT-11、Venix）は ssh でも

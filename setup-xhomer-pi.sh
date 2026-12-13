@@ -42,6 +42,8 @@ echo "Drivers: SDL2=$USE_SDL curses=$USE_CURSES X11=$USE_X"
 if [ "$USE_CURSES" = Y ]; then DRIVER=curses
 elif [ "$USE_SDL" = Y ]; then DRIVER=sdl
 else DRIVER=x11; fi
+# P/OS is a graphics/menu system: default it to SDL when available.
+if [ "$USE_SDL" = Y ]; then POS_DRIVER=sdl; else POS_DRIVER=$DRIVER; fi
 
 if [ ! -d "$DEST/src/.git" ]; then
     # Yan's fork of CeRiAl/Xhomer: modern-GCC fixes, zero warnings,
@@ -83,7 +85,7 @@ done
 printf 'gfx_driver = %s\nrd0 = pos32.rd\n' "$DRIVER" > "$DEST/disks/xhomer.cfg"
 
 echo
-echo "Done. Default driver: $DRIVER (override: ./run-pos.sh sdl|x11|curses)"
+echo "Done. Default driver: $DRIVER (P/OS: $POS_DRIVER; override: ./run-pos.sh sdl|x11|curses)"
 echo "  P/OS 3.2 : $DEST/run-pos.sh    (press Return / DO to log in)"
 echo "  Venix 2.0: $DEST/run-venix.sh  (login: root or demo, no password)"
 echo "  RT-11 5.3: $DEST/run-rt11.sh   (prompt is '.'; try DIR, HELP)"
